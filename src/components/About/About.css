@@ -1,124 +1,49 @@
-/* src/components/About/About.css */
-.about {
-  background: var(--bg-secondary);
+.about { background: var(--bg-secondary); }
+.about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.section-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.about-description { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+.skill-item { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: var(--bg-primary); border-radius: 0.75rem; border: 1px solid var(--border-color); transition: transform 0.3s ease; }
+.skill-item:hover { transform: translateY(-2px); }
+.skill-icon { padding: 0.5rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; }
+.skill-name { font-weight: 500; color: var(--text-primary); }
+.about-actions { display: flex; gap: 1rem; margin-top: 2rem; }
+.about-image { display: flex; justify-content: center; }
+.profile-image {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  margin-top: 50px;
+  margin-left: 30px;
+
+  border-radius: 16px;  /* โค้งมน */
+
+  /* 🔹 shadow หลายชั้น */
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),   /* shadow บางๆ ใต้รูป */
+    0 8px 20px rgba(0, 0, 0, 0.15), /* shadow กลาง */
+    0 12px 40px rgba(0, 0, 0, 0.2); /* shadow นุ่มลึก */
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.about-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
+.profile-image:hover {
+  transform: scale(1.05); /* ขยายเล็กน้อยเวลา hover */
+  box-shadow:
+    0 6px 10px rgba(0, 0, 0, 0.15),
+    0 12px 30px rgba(0, 0, 0, 0.25),
+    0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
 
-.about-description {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  margin-bottom: 1.5rem;
-  line-height: 1.7;
-}
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin: 2rem 0;
-}
+.placeholder-content { text-align: center; color: var(--text-tertiary); }
+.placeholder-content p { font-weight: 500; margin-bottom: 0.5rem; }
 
-.skill-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem;
-  background: var(--bg-primary);
-  border-radius: 0.75rem;
-  border: 1px solid var(--border-color);
-  transition: transform 0.3s ease;
-}
-
-.skill-item:hover {
-  transform: translateY(-2px);
-}
-
-.skill-icon {
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.skill-name {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.about-actions {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.about-image {
-  display: flex;
-  justify-content: center;
-}
-
-.image-placeholder {
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: var(--bg-tertiary);
-  border: 3px solid var(--accent-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.placeholder-content {
-  text-align: center;
-  color: var(--text-tertiary);
-}
-
-.placeholder-content p {
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-/* Mobile Styles */
 @media (max-width: 768px) {
-  .about-content {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    text-align: center;
-  }
-
-  .section-title {
-    font-size: 2rem;
-  }
-
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-actions {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .image-placeholder {
-    width: 250px;
-    height: 250px;
-  }
+  .about-content { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .section-title { font-size: 2rem; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .about-actions { flex-direction: column; align-items: center; }
+  .image-placeholder { width: 250px; height: 250px; }
 }
